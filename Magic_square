@@ -1,0 +1,73 @@
+import java.util.Scanner;
+public class Magic_square 
+{
+     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = 3;
+        int[][] matrix = new int[n][n];
+        
+        System.out.println("Enter 9 numbers for 3x3 matrix (separated by new lines):");
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (sc.hasNextInt()) 
+                    matrix[i][j] = sc.nextInt();
+                } 
+            else {
+                    System.out.println("Invalid input. Please enter integers only.");
+                    return;
+                }
+            }
+        }
+        
+        int mgsum = 0;
+        for (int j = 0; j < n; j++) {
+            mgsum += matrix[0][j];
+        }
+        boolean img = true;
+        
+        for (int i = 1; i < n; i++) {
+            int rSum = 0;
+            for (int j = 0; j < n; j++) {
+                rSum += matrix[i][j];
+            }
+            if (rSum != mgsum) {
+                img = false;
+                break;
+            }
+        }
+        
+        for (int j = 0; j < n; j++) {
+            int cSum = 0;
+            for (int i = 0; i < n; i++) {
+                cSum += matrix[i][j];
+            }
+            if (cSum != mgsum) {
+                img = false;
+                break;
+            }
+        }
+        
+        int diag1 = matrix[0][0] + matrix[1][1] + matrix[2][2];
+        int diag2 = matrix[0][2] + matrix[1][1] + matrix[2][0];
+
+        if (diag1 != mgsum || diag2 != mgsum) {
+            img = false;
+        }
+        
+        System.out.println("\nYour 3x3 Matrix is :");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(matrix[i][j] + "\t");
+            }
+            System.out.println();
+        }
+        
+        if (img) {
+            System.out.println("\nThe entered matrix is a Magic Square!");
+        } 
+        else {
+            System.out.println("\nThe entered matrix is NOT a Magic Square.");
+        }
+    }
+}
